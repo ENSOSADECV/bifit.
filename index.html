@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="BiFit: rutinas, registro de cargas, descansos e historial de entrenamiento.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>BiFit | Entrenamiento</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#17243a;--line:#263752;--txt:#f4f7ff;--muted:#9aa9c0;--blue:#397bff;--blue2:#173c83;--green:#37c991;--amber:#ffbd59;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1324,#070b13 65%);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+header{padding:20px 16px 15px;max-width:980px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#3984ff,#1741a2);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 28px #1d5bd655}
+.brand{font-size:22px;font-weight:850;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+.wrap{max-width:980px;margin:auto;padding:0 14px 90px}
+.hero{background:linear-gradient(125deg,#142b52,#101a2d 70%);border:1px solid #294a7d;border-radius:22px;padding:18px;margin:4px 0 14px}
+.hero .kicker{color:#9fc2ff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:25px;line-height:1.1;margin:7px 0}.hero p{color:#c4d2e8;margin:0;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px}.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:800}.stat b{font-size:21px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow:auto;padding:9px 0;background:#080d18ed;backdrop-filter:blur(12px)}
+nav button,.btn{border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--txt);background:var(--panel);font-weight:750;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn.secondary{background:var(--panel2)}.btn.danger{color:#ff9baa;border-color:#663141;background:#281521}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}
+h2{font-size:19px;margin:0 0 5px}h3{font-size:15px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px;margin:0 0 12px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.day{padding:11px 8px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--txt)}.day strong{display:block}.day span{display:block;color:var(--muted);font-size:10px}.day.selected{border:1px solid var(--blue);background:#16336a}
+.fields{display:flex;gap:8px;flex-wrap:wrap}.field{flex:1;min-width:120px}.field label{display:block;font-size:11px;color:var(--muted);font-weight:750;margin:0 0 5px}
+input,select,textarea{width:100%;background:#0b1322;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--txt);font:inherit;min-width:0}
+.exercise{border:1px solid var(--line);background:#0d1626;border-radius:15px;padding:13px;margin:10px 0}
+.exhead{display:flex;justify-content:space-between;gap:8px}.pill{font-size:10px;border-radius:30px;background:#1a3158;color:#b9d3ff;padding:4px 8px;height:max-content;white-space:nowrap}
+.exercise p{font-size:12px;color:#c1cce0;margin:8px 0}.tip{background:#14243c;border-left:3px solid var(--blue);padding:9px;border-radius:8px;color:#d7e3f7;font-size:12px;margin:8px 0}
+.alt{color:#ffce86;font-size:11px;background:#2a2115;padding:8px;border-radius:8px;margin-top:8px}
+.setrow{display:grid;grid-template-columns:46px 1fr 1fr 30px;gap:6px;align-items:center;margin:7px 0}.setrow span{font-size:11px;color:var(--muted)}.setrow input{padding:8px;font-size:13px}.setrow input[type=checkbox]{width:19px;height:19px;accent-color:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1}
+.hidden{display:none!important}.progressbar{height:7px;background:#202c40;border-radius:8px;overflow:hidden;margin:10px 0}.progressbar i{display:block;height:100%;background:var(--green);width:0}
+.listrow{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.listrow:first-child{border-top:0}.listrow small{display:block;color:var(--muted);font-size:11px}
+.timer{font-size:44px;font-weight:850;text-align:center;font-variant-numeric:tabular-nums;margin:8px}
+.chart{width:100%;height:160px;background:#0b1322;border-radius:12px}
+.guide{padding:11px 0;border-top:1px solid var(--line)}.guide:first-child{border:0}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#eaf1ff;color:#10203d;padding:10px 16px;border-radius:12px;font-weight:750;z-index:20;box-shadow:0 8px 30px #0008}
+footer{text-align:center;color:#74839a;font-size:10px;padding:20px}
+@media(max-width:520px){.days{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:23px}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:18px}.panel{padding:12px}.setrow{grid-template-columns:42px 1fr 1fr 26px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🏋️</div><div class="brand">BiFit <small>TRAIN SMART · TRACK PROGRESS</small></div></header>
+<main class="wrap">
+<section class="hero"><div class="kicker">Tu espacio de entrenamiento</div><h1>Fuerza. Constancia. Progreso.</h1><p>Tu plan de 4 días en BiFit Santa Tecla. Registra cada serie, mide tus avances y adapta el orden si una máquina está ocupada.</p></section>
+<div class="stats"><div class="stat"><small>Sesiones guardadas</small><b id="statSessions">0</b></div><div class="stat"><small>Series completadas</small><b id="statSets">0</b></div><div class="stat"><small>Récords de ejercicios</small><b id="statPR">0</b></div></div>
+<nav>
+<button class="active" data-tab="train">Entrenar</button><button data-tab="history">Historial</button><button data-tab="progress">Progreso</button><button data-tab="guide">Guía</button><button data-tab="backup">Datos</button>
+</nav>
+<section id="train">
+<div class="panel"><h2>Tu semana</h2><p class="muted">Las sesiones se pueden mover a miércoles o sábado. Selecciona el día de la rutina, luego registra la fecha real.</p><div class="days" id="days"></div>
+<div class="fields"><div class="field"><label>Fecha realizada</label><input type="date" id="date"></div><div class="field"><label>Unidad</label><select id="unit"><option>kg</option><option>lb</option></select></div></div>
+<div class="field" style="margin-top:8px"><label>Notas de la sesión</label><input id="note" placeholder="Sensaciones, sustituciones, molestias..."></div></div>
+<div class="panel"><h2 id="routineTitle">Rutina</h2><p class="muted" id="routineDesc"></p><div id="sessionProgress" class="muted"></div><div class="progressbar"><i id="sessionBar"></i></div><div id="exerciseList"></div>
+<div class="actions"><button class="btn primary" id="saveSession">Guardar sesión</button><button class="btn secondary" id="clearDraft">Limpiar borrador</button></div></div>
+<div class="panel"><h2>Temporizador de descanso</h2><p class="muted">Configura un descanso y deja que BiFit te avise.</p><div class="timer" id="timer">01:30</div><div class="fields"><div class="field"><label>Segundos</label><select id="timerSeconds"><option value="45">45 s</option><option value="60">60 s</option><option value="75">75 s</option><option value="90" selected>90 s</option><option value="120">120 s</option></select></div><button class="btn primary" id="startTimer">Iniciar</button><button class="btn secondary" id="stopTimer">Detener</button></div></div>
+</section>
+<section id="history" class="hidden"><div class="panel"><h2>Historial acumulado</h2><p class="muted">Cada sesión guardada queda registrada en este dispositivo.</p><div id="historyList"></div></div></section>
+<section id="progress" class="hidden"><div class="panel"><h2>Progreso de fuerza</h2><p class="muted">Elige un ejercicio para revisar los pesos registrados.</p><div class="fields"><div class="field"><label>Ejercicio</label><select id="progressExercise"></select></div><div class="field"><label>Unidad</label><select id="progressUnit"><option>kg</option><option>lb</option></select></div></div><div id="progressOutput"></div></div>
+<div class="panel"><h2>Peso corporal (opcional)</h2><div class="fields"><div class="field"><label>Fecha</label><input type="date" id="bodyDate"></div><div class="field"><label>Peso en kg</label><input type="number" step=".1" id="bodyWeight" placeholder="60.0"></div><button class="btn primary" id="saveBody">Guardar</button></div><div id="bodyHistory"></div></div></section>
+<section id="guide" class="hidden"><div class="panel"><h2>Guía técnica</h2><p class="muted">Busca un ejercicio para consultar ejecución, consejos y alternativas.</p><input id="guideSearch" placeholder="Buscar ejercicio..."><div id="guideList"></div></div></section>
+<section id="backup" class="hidden"><div class="panel"><h2>Tus datos</h2><p class="muted">Los registros se guardan localmente en el navegador de este dispositivo. Exporta una copia periódicamente.</p><div class="actions"><button class="btn primary" id="exportJson">Exportar respaldo JSON</button><button class="btn secondary" id="exportCsv">Exportar CSV</button></div><div class="field" style="margin-top:12px"><label>Importar respaldo JSON</label><input type="file" id="importJson" accept="application/json"></div><div class="actions"><button class="btn danger" id="resetAll">Borrar datos guardados</button></div></div></section>
+<footer>BiFit · Hecho para entrenar con constancia · Los registros se quedan en tu dispositivo.</footer>
+</main><div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body></html>
