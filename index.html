@@ -58,7 +58,15 @@ footer{text-align:center;color:#74839a;font-size:10px;padding:20px}
 <div class="panel"><h2>Tu semana</h2><p class="muted">Las sesiones se pueden mover a miércoles o sábado. Selecciona el día de la rutina, luego registra la fecha real.</p><div class="days" id="days"></div>
 <div class="fields"><div class="field"><label>Fecha realizada</label><input type="date" id="date"></div><div class="field"><label>Unidad</label><select id="unit"><option>kg</option><option>lb</option></select></div></div>
 <div class="field" style="margin-top:8px"><label>Notas de la sesión</label><input id="note" placeholder="Sensaciones, sustituciones, molestias..."></div></div>
-<div class="panel"><h2 id="routineTitle">Rutina</h2><p class="muted" id="routineDesc"></p><div id="sessionProgress" class="muted"></div><div class="progressbar"><i id="sessionBar"></i></div><div id="exerciseList"></div>
+<div class="panel"><h2 id="routineTitle">Rutina</h2><p class="muted" id="routineDesc"></p><div id="sessionProgress" class="muted"></div><div class="progressbar"><i id="sessionBar"></i></div><div class="panel" style="background:#0d1626;border-color:#294a7d;margin:12px 0">
+<h3>¿Máquina ocupada o quieres añadir otro ejercicio?</h3>
+<p class="muted">Agrega un ejercicio alternativo o complementario a esta sesión. También puedes añadir series extra a cualquier ejercicio.</p>
+<div class="fields"><div class="field"><label>Nombre del ejercicio</label><input id="customName" placeholder="Ej. Press de pecho con mancuernas"></div><div class="field"><label>Grupo muscular</label><select id="customGroup"><option>General</option><option>Pecho</option><option>Espalda</option><option>Hombros</option><option>Bíceps</option><option>Tríceps</option><option>Cuádriceps</option><option>Femorales</option><option>Glúteos</option><option>Pantorrillas</option><option>Abdomen</option></select></div></div>
+<div class="fields" style="margin-top:8px"><div class="field"><label>Series</label><input id="customSets" type="number" min="1" max="10" value="2"></div><div class="field"><label>Repeticiones objetivo</label><input id="customReps" placeholder="Ej. 10–12" value="10–12"></div></div>
+<div class="field" style="margin-top:8px"><label>Nota / alternativa / técnica (opcional)</label><input id="customNote" placeholder="Ej. Sustitución porque la máquina estaba ocupada"></div>
+<div class="actions"><button class="btn secondary" id="addCustomExercise">+ Añadir ejercicio a esta sesión</button></div>
+</div>
+<div id="exerciseList"></div>
 <div class="actions"><button class="btn primary" id="saveSession">Guardar sesión</button><button class="btn secondary" id="clearDraft">Limpiar borrador</button></div></div>
 <div class="panel"><h2>Temporizador de descanso</h2><p class="muted">Configura un descanso y deja que BiFit te avise.</p><div class="timer" id="timer">01:30</div><div class="fields"><div class="field"><label>Segundos</label><select id="timerSeconds"><option value="45">45 s</option><option value="60">60 s</option><option value="75">75 s</option><option value="90" selected>90 s</option><option value="120">120 s</option></select></div><button class="btn primary" id="startTimer">Iniciar</button><button class="btn secondary" id="stopTimer">Detener</button></div></div>
 </section>
